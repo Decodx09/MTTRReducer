@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>MTTRReducer — User Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0f1117;
+    color: #e2e8f0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    padding: 40px;
+    min-height: 100vh;
+  }
+  h1 {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #7dd3fc;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 40px;
+  }
+
+  .diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* ── Row layout ── */
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+  }
+
+  /* ── Boxes ── */
+  .box {
+    border-radius: 12px;
+    padding: 14px 20px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 130px;
+    position: relative;
+    border: 1.5px solid;
+  }
+  .box .label { font-size: 11px; font-weight: 400; margin-top: 4px; opacity: 0.75; }
+
+  .user    { background: #1e293b; border-color: #7dd3fc; color: #7dd3fc; }
+  .input   { background: #1a2535; border-color: #38bdf8; color: #e2e8f0; }
+  .core    { background: #1c1f2e; border-color: #818cf8; color: #c4b5fd; }
+  .data    { background: #1a2218; border-color: #4ade80; color: #86efac; }
+  .output  { background: #1f1a10; border-color: #fbbf24; color: #fde68a; }
+  .guard   { background: #1f1219; border-color: #f87171; color: #fca5a5; }
+
+  /* ── Arrows ── */
+  .arrow-down {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin: 4px 0;
+  }
+  .arrow-down .line {
+    width: 2px;
+    height: 28px;
+    background: #334155;
+  }
+  .arrow-down .head {
+    width: 0; height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid #334155;
+  }
+  .arrow-down .tip {
+    font-size: 10px;
+    color: #64748b;
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  /* horizontal arrow between boxes */
+  .h-arrow {
+    display: flex;
+    align-items: center;
+    color: #334155;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  /* ── Section divider ── */
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #475569;
+    margin: 18px 0 10px;
+  }
+
+  /* ── Pipeline row ── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: #12161f;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 20px 30px;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 860px;
+    width: 100%;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill {
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1.5px solid;
+    white-space: nowrap;
+  }
+
+  .pill-blue   { background: #0c2340; border-color: #38bdf8; color: #7dd3fc; }
+  .pill-purple { background: #1a1030; border-color: #818cf8; color: #c4b5fd; }
+  .pill-green  { background: #0f2318; border-color: #4ade80; color: #86efac; }
+  .pill-yellow { background: #1f1800; border-color: #fbbf24; color: #fde68a; }
+  .pill-red    { background: #1f0c0c; border-color: #f87171; color: #fca5a5; }
+  .pill-teal   { background: #0a2020; border-color: #2dd4bf; color: #5eead4; }
+
+  .arr { color: #475569; font-size: 16px; padding: 0 4px; }
+
+  /* ── Mode cards ── */
+  .modes {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 860px;
+    width: 100%;
+  }
+  .mode-card {
+    background: #12161f;
+    border: 1.5px solid #1e293b;
+    border-radius: 12px;
+    padding: 16px 20px;
+    min-width: 200px;
+    flex: 1;
+  }
+  .mode-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .mode-card ul {
+    list-style: none;
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.9;
+  }
+  .mode-card ul li::before { content: "›  "; color: #475569; }
+
+  .card-api  h3 { color: #38bdf8; }
+  .card-cli  h3 { color: #818cf8; }
+  .card-repl h3 { color: #4ade80; }
+  .card-ing  h3 { color: #fbbf24; }
+
+  /* legend */
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 32px;
+    font-size: 11px;
+    color: #64748b;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+
+<h1>MTTRReducer</h1>
+<p class="subtitle">AI-powered EKS troubleshooter &nbsp;·&nbsp; read-only mode</p>
+
+<div class="diagram">
+
+  <!-- USER -->
+  <div class="row">
+    <div class="box user">👤 User / SRE / DevOps</div>
+  </div>
+
+  <!-- arrows to modes -->
+  <div class="arrow-down"><div class="line"></div><div class="head"></div></div>
+
+  <!-- 4 MODES -->
+  <p class="section-label">Interaction Modes</p>
+  <div class="modes">
+
+    <div class="mode-card card-api">
+      <h3>REST API</h3>
+      <ul>
+        <li>POST /ask</li>
+        <li>query + namespace + topK</li>
+        <li>GET /health</li>
+      </ul>
+    </div>
+
+    <div class="mode-card card-cli">
+      <h3>CLI One-Shot</h3>
+      <ul>
+        <li>node cli.js "question"</li>
+        <li>node cli.js pods -n prod</li>
+        <li>node cli.js stats / hpa / nodes</li>
+      </ul>
+    </div>
+
+    <div class="mode-card card-repl">
+      <h3>Interactive REPL</h3>
+      <ul>
+        <li>:pods  :deployments  :hpa</li>
+        <li>:events  :stats  :nodes</li>
+        <li>:ns &lt;name&gt;  to switch namespace</li>
+        <li>plain English → AI query</li>
+      </ul>
+    </div>
+
+    <div class="mode-card card-ing">
+      <h3>Runbook Ingestion</h3>
+      <ul>
+        <li>npm run ingest</li>
+        <li>reads ./docs/*.md / .yaml</li>
+        <li>chunks → embeds → ChromaDB</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- arrow -->
+  <div class="arrow-down"><div class="line"></div><div class="head"></div></div>
+
+  <!-- AI QUERY PIPELINE -->
+  <p class="section-label">AI Query Pipeline</p>
+  <div class="pipeline">
+
+    <div class="step">
+      <div class="pill pill-blue">User Query</div>
+      <span class="arr">→</span>
+    </div>
+
+    <div class="step">
+      <div class="pill pill-purple">ChromaDB<br/><span style="font-size:10px;font-weight:400">semantic search</span></div>
+      <span class="arr">→</span>
+    </div>
+
+    <div class="step">
+      <div class="pill pill-green">EKS Cluster<br/><span style="font-size:10px;font-weight:400">pods · events · HPAs</span></div>
+      <span class="arr">→</span>
+    </div>
+
+    <div class="step">
+      <div class="pill pill-teal">Gemini LLM<br/><span style="font-size:10px;font-weight:400">analysis</span></div>
+      <span class="arr">→</span>
+    </div>
+
+    <div class="step">
+      <div class="pill pill-red">Guardrail<br/><span style="font-size:10px;font-weight:400">blocks exec claims</span></div>
+      <span class="arr">→</span>
+    </div>
+
+    <div class="step">
+      <div class="pill pill-yellow">Response<br/><span style="font-size:10px;font-weight:400">root cause + kubectl</span></div>
+    </div>
+
+  </div>
+
+  <!-- arrow -->
+  <div class="arrow-down"><div class="line"></div><div class="head"></div></div>
+
+  <!-- OUTPUT -->
+  <p class="section-label">Output to User</p>
+  <div class="row">
+    <div class="box output">Root Cause<div class="label">What broke & why</div></div>
+    <div class="box output">kubectl Commands<div class="label">Manual fix — not executed</div></div>
+    <div class="box output">Explanation<div class="label">Context & next steps</div></div>
+  </div>
+
+</div><!-- /diagram -->
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#38bdf8"></div> API / Input</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#818cf8"></div> Core Processing</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#4ade80"></div> Live Cluster Data</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#2dd4bf"></div> LLM</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f87171"></div> Safety Guardrails</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#fbbf24"></div> Output</div>
+</div>
+
+</body>
+</html>

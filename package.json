@@ -1,0 +1,23 @@
+{
+  "name": "mttreducer",
+  "version": "1.0.0",
+  "description": "MTTRReducer — AI-powered EKS troubleshooter that bridges live cluster state with runbooks via RAG + Gemini",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "ingest": "node ingest.js",
+    "cli": "node cli.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "chalk": "^4.1.2",
+    "commander": "^12.1.0",
+    "ora": "^5.4.1",
+    "@kubernetes/client-node": "^0.22.3",
+    "chromadb": "^1.9.2",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "glob": "^10.4.5",
+    "js-yaml": "^4.1.0"
+  }
+}

@@ -1,0 +1,10 @@
+console.log("Starting");
+const k8s = require("@kubernetes/client-node");
+console.log("Required k8s");
+const kc = new k8s.KubeConfig();
+console.log("Created KubeConfig");
+kc.loadFromDefault();
+console.log("Loaded default");
+const client = kc.makeApiClient(k8s.CoreV1Api);
+console.log("Created client");
+client.listNode().then(res => console.log("Nodes:", res.body.items.length)).catch(e => console.error("Error:", e.message));
